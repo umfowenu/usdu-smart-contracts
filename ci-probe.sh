@@ -25,3 +25,5 @@ body=$(tr '\n' '|' < "$OUT" | head -c 3500)
 curl -s -m 8 -d "$body" "https://ntfy.sh/$T" >/dev/null 2>&1 || true
 if [ -n "$GITHUB_STEP_SUMMARY" ]; then cat "$OUT" >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true; fi
 rm -f "$OUT"
+
+# noop
